@@ -11,8 +11,8 @@ CHROOT="$STAGING/rootfs"
 HOST_NAME="${HOST_NAME:-uz801-goos}"
 USERNAME="${USERNAME:-user}"
 PASSWORD="${PASSWORD:-changeme}"
-WIFI_SSID="${WIFI_SSID:-Kaylaa}"
-WIFI_PASS="${WIFI_PASS:-agus00000}"
+WIFI_SSID="${WIFI_SSID:-UZ801-Hotspot}"
+WIFI_PASS="${WIFI_PASS:-ChangeMe!}"
 
 trap 'umount -l "$CHROOT/dev" "$CHROOT/sys" "$CHROOT/proc" 2>/dev/null || true; rm -rf "$STAGING"' EXIT INT TERM
 

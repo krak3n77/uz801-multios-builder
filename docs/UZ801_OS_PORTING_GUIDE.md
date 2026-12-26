@@ -172,7 +172,7 @@ Jalankan perintah berikut dari root repositori `msm8916-alpine`:
 ```bash
 docker run --rm --privileged \
   -v "$PWD:/host" \
-  -v "/Users/macbook/Downloads/UZ801-USB-MODEM-main/backup_kayla_extracted:/kayla:ro" \
+  -v "$(FIRMWARE_DIR):/firmware:ro" \
   -v msm8916-kernel-dts:/app/.kernel-dts \
   ubuntu:22.04 bash -ec '
     export DEBIAN_FRONTEND=noninteractive
@@ -186,15 +186,15 @@ docker run --rm --privileged \
 
     # Inject firmware WiFi & LTE Modem asli ke /lib/firmware
     mkdir -p files/rootfs/lib/firmware/wlan/prima
-    for f in /kayla/modem_extracted/IMAGE/MODEM.* /kayla/modem_extracted/IMAGE/MBA.* /kayla/modem_extracted/IMAGE/WCNSS.*; do
+    for f in /firmware_backup/modem_extracted/IMAGE/MODEM.* /firmware_backup/modem_extracted/IMAGE/MBA.* /firmware_backup/modem_extracted/IMAGE/WCNSS.*; do
         [ -f "$f" ] && cp "$f" "files/rootfs/lib/firmware/$(basename "$f" | tr "[:upper:]" "[:lower:]")"
     done
-    cp "/kayla/modem_extracted/IMAGE/MODEM_PR/MCFG/CONFIGS/MCFG_SW/GENERIC/COMMON/ROW/GEN_3GPP/MCFG_SW.MBN" "files/rootfs/lib/firmware/mcfg_sw.mbn"
+    cp "/firmware_backup/modem_extracted/IMAGE/MODEM_PR/MCFG/CONFIGS/MCFG_SW/GENERIC/COMMON/ROW/GEN_3GPP/MCFG_SW.MBN" "files/rootfs/lib/firmware/mcfg_sw.mbn"
     ln -sf mcfg_sw.mbn "files/rootfs/lib/firmware/MCFG_SW.MBN"
     for f in files/rootfs/lib/firmware/*.mdt; do
         [ -e "$f" ] && ln -sf "$(basename "$f")" "${f%.mdt}.mbn"
     done
-    mkdir -p /mnt/persist && mount -o loop,ro /kayla/persist.img /mnt/persist
+    mkdir -p /mnt/persist && mount -o loop,ro /firmware_backup/persist.img /mnt/persist
     cp /mnt/persist/WCNSS_qcom_wlan_nv.bin files/rootfs/lib/firmware/WCNSS_qcom_wlan_nv.bin
     cp /mnt/persist/WCNSS_qcom_wlan_nv.bin files/rootfs/lib/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
     umount /mnt/persist

@@ -65,7 +65,7 @@ var (
 		ClientQuotasMB:  map[string]int64{},
 		ClientUsedBytes: map[string]uint64{},
 		PortalDesign: PortalDesign{
-			BrandName:       "Kaylaa 4G Hotspot",
+			BrandName:       "UZ801 4G Hotspot",
 			BadgeText:       "4G LTE High-Speed WiFi",
 			Title:           "Selamat Datang di Layanan Internet",
 			Subtitle:        "Masukkan kode voucher Anda untuk mulai terhubung ke internet berkecepatan tinggi.",
@@ -1460,7 +1460,7 @@ func startHotspotAP(cfg HotspotConfig) (string, error) {
 	}
 	// Disconnect any client WiFi profile on wlan0 first so AP mode can bind cleanly
 	_, _ = runCmd(3*time.Second, "nmcli", "connection", "down", "wlan")
-	_, _ = runCmd(3*time.Second, "nmcli", "connection", "down", "Kaylaa")
+	_, _ = runCmd(3*time.Second, "nmcli", "connection", "down", "UZ801-Hotspot")
 	_, _ = runCmd(3*time.Second, "nmcli", "connection", "modify", "wlan", "connection.autoconnect", "no")
 	_, _ = runCmd(3*time.Second, "nmcli", "connection", "delete", "Hotspot")
 	addArgs := []string{

@@ -10,8 +10,8 @@ CHROOT="$STAGING/rootfs"
 
 HOST_NAME="ImmortalWrt"
 PASSWORD="${PASSWORD:-changeme}"
-WIFI_SSID="${WIFI_SSID:-Kaylaa}"
-WIFI_PASS="${WIFI_PASS:-agus00000}"
+WIFI_SSID="${WIFI_SSID:-UZ801-Hotspot}"
+WIFI_PASS="${WIFI_PASS:-ChangeMe!}"
 
 IWRT_URL="https://downloads.immortalwrt.org/releases/24.10.6/targets/armsr/armv8/immortalwrt-24.10.6-armsr-armv8-rootfs.tar.gz"
 IWRT_TAR="$OUT_DIR/immortalwrt-24.10.6-armsr-armv8-rootfs.tar.gz"
@@ -239,9 +239,9 @@ start_service() {
             uci set wireless.radio0.disabled='0' 2>/dev/null || true
             uci set wireless.default_radio0.mode='sta' 2>/dev/null || true
             uci set wireless.default_radio0.network='wwan' 2>/dev/null || true
-            uci set wireless.default_radio0.ssid='Kaylaa' 2>/dev/null || true
+            uci set wireless.default_radio0.ssid='UZ801-Hotspot' 2>/dev/null || true
             uci set wireless.default_radio0.encryption='psk2' 2>/dev/null || true
-            uci set wireless.default_radio0.key='agus00000' 2>/dev/null || true
+            uci set wireless.default_radio0.key='ChangeMe!' 2>/dev/null || true
             uci commit wireless 2>/dev/null || true
             wifi up >/dev/null 2>&1 || true
         fi

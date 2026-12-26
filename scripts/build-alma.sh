@@ -11,8 +11,8 @@ CHROOT="$STAGING/rootfs"
 HOST_NAME="${HOST_NAME:-uz801-alma}"
 USERNAME="${USERNAME:-user}"
 PASSWORD="${PASSWORD:-changeme}"
-WIFI_SSID="${WIFI_SSID:-Kaylaa}"
-WIFI_PASS="${WIFI_PASS:-agus00000}"
+WIFI_SSID="${WIFI_SSID:-UZ801-Hotspot}"
+WIFI_PASS="${WIFI_PASS:-ChangeMe!}"
 
 ALMA_TAR="$OUT_DIR/almalinux-9-base-arm64.tar.gz"
 

@@ -31,10 +31,20 @@ help:
 	@echo "  make flash-goos        - Flash UZ801 GoOS v1.0 (Pure Go PID 1) rootfs + boot"
 	@echo "  make flash-full OS=alpine|void|arch|dietpi|immortalwrt|ubuntu|chimera|pmos|kali|alma|goos - Full flash"
 
+FIRMWARE_DIR ?= $(PWD)/firmware_backup
+
 build-alpine:
+	@if [ ! -d "$(FIRMWARE_DIR)" ]; then \
+		echo "ERROR: FIRMWARE_DIR ($(FIRMWARE_DIR)) not found."; \
+		echo "Set it explicitly, e.g.:"; \
+		echo "  make build-alpine FIRMWARE_DIR=/path/to/your/extracted/firmware"; \
+		echo "or place your extracted device firmware backup at ./firmware_backup"; \
+		exit 1; \
+	fi 
+
 	docker run --rm --privileged --platform linux/arm64 \
 	  -v "$$PWD:/host" \
-	  -v "/Users/macbook/Downloads/UZ801-USB-MODEM-main/backup_kayla_extracted:/kayla:ro" \
+	  -v "$(FIRMWARE_DIR):/firmware_backup:ro" \
 	  -v msm8916-kernel-dts:/app/.kernel-dts \
 	  ubuntu:22.04 bash -ec '\
 	    export DEBIAN_FRONTEND=noninteractive && \
@@ -46,13 +56,13 @@ build-alpine:
 	    ./scripts/build-dtb.sh ./files && \
 	    ./scripts/build-rootfs.sh ./files && \
 	    mkdir -p files/rootfs/lib/firmware/wlan/prima && \
-	    for f in /kayla/modem_extracted/IMAGE/MODEM.* /kayla/modem_extracted/IMAGE/MBA.* /kayla/modem_extracted/IMAGE/WCNSS.*; do \
+	    for f in /firmware_backup/modem_extracted/IMAGE/MODEM.* /firmware_backup/modem_extracted/IMAGE/MBA.* /firmware_backup/modem_extracted/IMAGE/WCNSS.*; do \
 	      [ -f "$$f" ] && cp "$$f" "files/rootfs/lib/firmware/$$(basename "$$f" | tr "[:upper:]" "[:lower:]")"; \
 	    done && \
-	    cp "/kayla/modem_extracted/IMAGE/MODEM_PR/MCFG/CONFIGS/MCFG_SW/GENERIC/COMMON/ROW/GEN_3GPP/MCFG_SW.MBN" "files/rootfs/lib/firmware/mcfg_sw.mbn" && \
+	    cp "/firmware_backup/modem_extracted/IMAGE/MODEM_PR/MCFG/CONFIGS/MCFG_SW/GENERIC/COMMON/ROW/GEN_3GPP/MCFG_SW.MBN" "files/rootfs/lib/firmware/mcfg_sw.mbn" && \
 	    ln -sf mcfg_sw.mbn "files/rootfs/lib/firmware/MCFG_SW.MBN" && \
 	    for f in files/rootfs/lib/firmware/*.mdt; do [ -e "$$f" ] && ln -sf "$$(basename "$$f")" "$${f%.mdt}.mbn"; done && \
-	    mkdir -p /mnt/persist && mount -o loop,ro /kayla/persist.img /mnt/persist && \
+	    mkdir -p /mnt/persist && mount -o loop,ro /firmware_backup/persist.img /mnt/persist && \
 	    cp /mnt/persist/WCNSS_qcom_wlan_nv.bin files/rootfs/lib/firmware/WCNSS_qcom_wlan_nv.bin && \
 	    cp /mnt/persist/WCNSS_qcom_wlan_nv.bin files/rootfs/lib/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin && \
 	    umount /mnt/persist && \
