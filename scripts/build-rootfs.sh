@@ -23,10 +23,10 @@ STAGING="$(mktemp -d)"
 CHROOT="$STAGING/rootfs"
 
 HOST_NAME="${HOST_NAME:-uz801a}"
-RELEASE="${RELEASE:-v3.21}"
-PMOS_RELEASE="${PMOS_RELEASE:-v25.06}"
+RELEASE="${RELEASE:-v3.25}"
+PMOS_RELEASE="${PMOS_RELEASE:-v26.12}"
 MIRROR="${MIRROR:-http://dl-cdn.alpinelinux.org/alpine}"
-PMOS_MIRROR="${PMOS_MIRROR:-http://mirror.postmarketos.org/postmarketos}"
+PMOS_MIRROR="${PMOS_MIRROR:-http://mirror.nura.eco/postmarketos}"
 
 USERNAME="${USERNAME:-user}"
 DTB_FILE="${DTB_FILE:-msm8916-yiming-uz801v3.dtb}"

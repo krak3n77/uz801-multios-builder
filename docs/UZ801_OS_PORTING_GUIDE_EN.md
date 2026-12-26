@@ -142,7 +142,7 @@ Total eMMC sectors: `7634944` (`0x748000`).
 
 ## 4. Distro-Specific Notes (Alpine, Void, Arch, DietPi)
 
-### 1. Alpine Linux v3.21 (`OpenRC` + `musl`) — `scripts/build-rootfs.sh`
+### 1. Alpine Linux v3.25 (`OpenRC` + `musl`) — `scripts/build-rootfs.sh`
 - Remove `sshd` (from `postmarketos-base-ssh`), `zram-init`, and `swapfile` from OpenRC `default` runlevel so `dropbear` and `/etc/local.d/zram.start` run without conflicts.
 
 ### 2. Void Linux (`runit` + `musl`) — `scripts/build-void.sh`

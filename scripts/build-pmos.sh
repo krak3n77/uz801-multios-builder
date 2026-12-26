@@ -18,14 +18,14 @@ trap 'umount -l "$CHROOT/dev" "$CHROOT/sys" "$CHROOT/proc" 2>/dev/null || true; 
 
 mkdir -p "$OUT_DIR" "$CHROOT"
 
-echo "[*] Extracting base rootfs for postmarketOS v25.06..."
+echo "[*] Extracting base rootfs for postmarketOS v26.12..."
 tar -xzf "$OUT_DIR/alpine-rootfs.tgz" -C "$CHROOT"
 
 chmod 1777 "$CHROOT/tmp" 2>/dev/null || true
 rm -f "$CHROOT/etc/resolv.conf"
 cp /etc/resolv.conf "$CHROOT/etc/resolv.conf"
 
-echo "[*] Installing postmarketOS v25.06 packages (postmarketos-base, postmarketos-ui-console, fastfetch)..."
+echo "[*] Installing postmarketOS v26.12 packages (postmarketos-base, postmarketos-ui-console, fastfetch)..."
 mount -t proc proc "$CHROOT/proc"
 mount -t sysfs sys "$CHROOT/sys"
 mount --bind /dev "$CHROOT/dev"
@@ -123,11 +123,11 @@ EOF
 chmod 0755 "$CHROOT/etc/local.d/uz801-lte.start"
 ln -sf /etc/init.d/local "$CHROOT/etc/runlevels/default/local" 2>/dev/null || true
 
-echo "[*] Creating postmarketOS v25.06 ext4 rootfs image (512 MiB)..."
+echo "[*] Creating postmarketOS v26.12 ext4 rootfs image (512 MiB)..."
 ROOT_RAW="$STAGING/pmos-rootfs.raw"
 truncate -s $((512 * 1024 * 1024)) "$ROOT_RAW"
 mkfs.ext4 -F -d "$CHROOT" "$ROOT_RAW" >/dev/null 2>&1
 gzip -c "$ROOT_RAW" > "$OUT_DIR/pmos-rootfs.img.gz"
 
-echo "[+] postmarketOS v25.06 rootfs image created:"
+echo "[+] postmarketOS v26.12 rootfs image created:"
 ls -lh "$OUT_DIR/pmos-rootfs.img.gz"

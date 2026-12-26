@@ -25,14 +25,14 @@ All 4 OS images have been built, tested live on UZ801 v3.0 hardware, and are ava
 
 | # | Operating System | Image File (`files/`) | Init System | C Library | Package Manager | Idle RAM | Key Highlights |
 | :- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Alpine Linux v3.21** | `alpine-rootfs.img.gz` (`76 MB`) | `OpenRC` | `musl` | `apk` | **~45 MB** | Smallest footprint, ultra-fast boot, ideal for containers/appliances |
+| **1** | **Alpine Linux v3.25** | `alpine-rootfs.img.gz` (`76 MB`) | `OpenRC` | `musl` | `apk` | **~45 MB** | Smallest footprint, ultra-fast boot, ideal for containers/appliances |
 | **2** | **Void Linux** | `void-rootfs.img.gz` (`134 MB`) | `runit` | `musl` | `xbps` | **~69 MB** | Blazing-fast `runit` supervision, lightweight rolling-release |
 | **3** | **Arch Linux ARM** | `arch-rootfs.img.gz` (`205 MB`) | `systemd` | `glibc` (+ `musl`) | `pacman` | **~88 MB** | Full Arch/`pacman` rolling-release ecosystem with latest packages |
 | **4** | **DietPi v10.7 (Bookworm)** | `dietpi-rootfs.img.gz` (`100 MB`) | `systemd` | `glibc` (+ `musl`) | `apt` + `dietpi-software` | **~81 MB** | Debian 12 Bookworm base with `dietpi-config` & `dietpi-software` wizards |
 | **5** | **ImmortalWrt 24.10.6** | `immortalwrt-rootfs.img.gz` (`50 MB`) | `procd` | `musl` | `opkg` + `LuCI Web UI` | **~60 MB** | Modern OpenWrt/ImmortalWrt router OS with **LuCI Argon Web UI** (`http://192.168.42.1`) |
 | **6** | **Ubuntu 24.04.5 LTS** | `ubuntu-rootfs.img.gz` (`106 MB`) | `systemd` | `glibc` (+ `musl`) | `apt` (`Ubuntu Ports`) | **~77 MB** | Official Ubuntu Noble Numbat 24.04.5 LTS built from `ubuntu-base` (zero bloat) |
 | **7** | **Chimera Linux** | `chimera-rootfs.img.gz` (`81 MB`) | `dinit` | `musl` (FreeBSD + LLVM) | `apk` (v3) | **~86 MB** | Modern non-GNU distro with **FreeBSD userland**, **LLVM/Clang** toolchain, and **`dinit`** init |
-| **8** | **postmarketOS v25.06** | `pmos-rootfs.img.gz` (`99 MB`) | `OpenRC` | `musl` | `apk` (pmOS + Alpine) | **~52 MB** | Native mobile Linux distribution for Qualcomm MSM8916 (`postmarketos-base` console) |
+| **8** | **postmarketOS v26.12** | `pmos-rootfs.img.gz` (`99 MB`) | `OpenRC` | `musl` | `apk` (pmOS + Alpine) | **~52 MB** | Native mobile Linux distribution for Qualcomm MSM8916 (`postmarketos-base` console) |
 | **9** | **Kali Linux Rolling** | `kali-rootfs.img.gz` (`132 MB`) | `systemd` | `glibc` (+ `musl`) | `apt` (`kali-rolling`) | **~79 MB** | **Pocket 4G Pentest Drop-Box** (`nmap`, `tcpdump`, `aircrack-ng`, `ncat`, `socat`, `proxychains4`) |
 | **10** | **AlmaLinux 9.8** | `alma-rootfs.img.gz` (`137 MB`) | `systemd` | `glibc` (+ `musl`) | `dnf` / `rpm` | **~83 MB** | **Enterprise RHEL 9 (`dnf`/`rpm`)** distribution ("Olive Jaguar") |
 | **11** | **UZ801 GoOS v1.0** | `goos-rootfs.img.gz` (`104 MB`) | **`goos-init` (Pure Go PID 1)** | Static Go + `musl` | Firmware Appliance | **~42 MB** | **Pure Go PID 1 Appliance OS** with zero traditional init system, instant boot into Modem & Hotspot Suite |
@@ -56,7 +56,7 @@ openstick/
 │   ├── expand-rootfs/                # Online first-boot resize2fs script
 │   └── network-manager/              # WiFi (wlan.nmconnection) & 4G LTE (lte.nmconnection) profiles
 ├── scripts/
-│   ├── build-rootfs.sh               # Alpine Linux v3.21 builder
+│   ├── build-rootfs.sh               # Alpine Linux v3.25 builder
 │   ├── build-void.sh                 # Void Linux (aarch64-musl + runit) builder
 │   ├── build-arch.sh                 # Arch Linux ARM (aarch64 + systemd) builder
 │   ├── build-dietpi.sh               # DietPi v10.7 (Debian 12 Bookworm ARMv8) builder
@@ -66,7 +66,7 @@ openstick/
 │   └── build-gpt.sh                  # 14-partition GPT generator (gpt_both0.bin)
 └── files/                            # Output directory for flashable images & compiled DTBs
     ├── boot.img.gz                   # Boot partition image (Kernel 6.12.1-msm8916 + DTB + extlinux.conf)
-    ├── alpine-rootfs.img.gz          # Alpine Linux v3.21 rootfs image
+    ├── alpine-rootfs.img.gz          # Alpine Linux v3.25 rootfs image
     ├── void-rootfs.img.gz            # Void Linux rootfs image
     ├── arch-rootfs.img.gz            # Arch Linux ARM rootfs image
     ├── dietpi-rootfs.img.gz          # DietPi v10.7 rootfs image
@@ -114,7 +114,7 @@ Use this mode if the dongle is already partitioned with this project's GPT layou
 ./flash.sh immortalwrt   # Flash ImmortalWrt 24.10.6
 ./flash.sh ubuntu        # Flash Ubuntu 24.04.5 LTS
 ./flash.sh chimera       # Flash Chimera Linux
-./flash.sh pmos          # Flash postmarketOS v25.06
+./flash.sh pmos          # Flash postmarketOS v26.12
 ./flash.sh kali          # Flash Kali Linux Rolling
 ./flash.sh alma          # Flash AlmaLinux 9.8
 ./flash.sh goos          # Flash UZ801 GoOS v1.0 (Pure Go PID 1)
